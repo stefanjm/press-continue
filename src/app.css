@@ -1,21 +1,52 @@
-/* System fonts only: the site makes no third-party requests. */
+/*
+ * Layout idea: a left-aligned column that reads like a pause menu. Cool grey
+ * neutrals carry everything; a quiet blue is reserved for the one thing that
+ * is selected. Keys are drawn as keycaps.
+ *
+ * Every colour is a light-dark() pair, so the theme follows `color-scheme`:
+ * the system setting by default, or the choice saved in Settings.
+ */
 :root {
 	color-scheme: light dark;
 
-	--bg: light-dark(#f5f3ee, #14161a);
-	--surface: light-dark(#ffffff, #1c1f25);
-	--border: light-dark(#dcd8ce, #2d313a);
-	--text: light-dark(#1d1f23, #e9e7e2);
-	--muted: light-dark(#5a5f68, #a0a6b0);
-	--accent: light-dark(#a83c0c, #ffb454);
-	--accent-soft: light-dark(#fbeee6, #2a2317);
-	--key-bg: light-dark(#f1eee7, #262a32);
-	--key-edge: light-dark(#c4bfb3, #454b57);
+	--bg: light-dark(#f3f4f6, #14171c);
+	--surface: light-dark(#ffffff, #1c2027);
+	--raised: light-dark(#e8eaee, #262b34);
+	--line: light-dark(#d8dce3, #2f3541);
+	--text: light-dark(#0f1216, #eceef2);
+	--muted: light-dark(#59626f, #9ba4b3);
+	/* The selection: a soft blue fill with dark-blue (or pale-blue) text on it. */
+	--accent: light-dark(#dde8ff, #22324f);
+	--on-accent: light-dark(#0e1c3a, #e7eeff);
+	/* The same blue at full strength, for thin things: outlines, underlines, the cursor, the logo. */
+	--accent-strong: light-dark(#2c5fd6, #8db2ff);
+	--on-strong: light-dark(#ffffff, #0e1a33);
+	--key: light-dark(#ffffff, #2a303a);
+	--key-edge: light-dark(#bfc5cf, #0b0d10);
 
-	--font: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;
-	--mono: ui-monospace, 'Cascadia Code', 'JetBrains Mono', Menlo, Consolas, monospace;
-	--radius: 10px;
-	--page: 46rem;
+	--display: 'Bricolage Grotesque Variable', 'Arial Narrow', system-ui, sans-serif;
+	--body: 'Geist Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+	--mono: 'Geist Mono Variable', ui-monospace, 'Cascadia Code', Menlo, Consolas, monospace;
+
+	--radius: 12px;
+	--page: 64rem;
+	--gutter: 1.25rem;
+}
+
+:root[data-theme='light'] {
+	color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+	color-scheme: dark;
+}
+
+:root[data-text='lg'] {
+	font-size: 112.5%;
+}
+
+:root[data-text='xl'] {
+	font-size: 125%;
 }
 
 *,
@@ -27,47 +58,65 @@
 html {
 	-webkit-text-size-adjust: 100%;
 	text-size-adjust: 100%;
-	scroll-padding-top: 1rem;
+	scroll-padding-top: 5.5rem;
 }
 
 body {
 	margin: 0;
 	background: var(--bg);
 	color: var(--text);
-	font-family: var(--font);
+	font-family: var(--body);
 	font-size: 1.0625rem;
 	line-height: 1.6;
+	-webkit-font-smoothing: antialiased;
 }
 
 h1,
 h2,
 h3 {
-	line-height: 1.2;
+	margin: 0;
+	font-family: var(--display);
+	font-weight: 700;
+	line-height: 1.05;
+	letter-spacing: -0.025em;
 	text-wrap: balance;
 }
 
+p {
+	text-wrap: pretty;
+}
+
 a {
-	color: var(--accent);
-	text-underline-offset: 0.15em;
+	color: inherit;
+	text-decoration-color: var(--accent-strong);
+	text-decoration-thickness: 2px;
+	text-underline-offset: 0.2em;
+}
+
+::selection {
+	background: var(--accent);
+	color: var(--on-accent);
 }
 
 :focus-visible {
-	outline: 2px solid var(--accent);
+	outline: 2px solid var(--accent-strong);
 	outline-offset: 2px;
 	border-radius: 4px;
 }
 
 kbd {
 	display: inline-block;
-	min-width: 1.7em;
-	padding: 0.05em 0.45em;
+	min-width: 1.9em;
+	padding: 0.1em 0.5em;
 	border: 1px solid var(--key-edge);
-	border-bottom-width: 2px;
-	border-radius: 5px;
-	background: var(--key-bg);
+	border-radius: 6px;
+	background: var(--key);
+	box-shadow: 0 2px 0 var(--key-edge);
+	color: var(--text);
 	font-family: var(--mono);
-	font-size: 0.85em;
-	line-height: 1.5;
+	font-size: 0.8em;
+	font-weight: 500;
+	line-height: 1.55;
 	text-align: center;
 	white-space: nowrap;
 }
@@ -81,6 +130,24 @@ kbd {
 	white-space: nowrap;
 }
 
+.icon-button {
+	display: grid;
+	place-items: center;
+	width: 2.25rem;
+	height: 2.25rem;
+	padding: 0;
+	border: 0;
+	border-radius: 8px;
+	background: none;
+	color: var(--muted);
+	cursor: pointer;
+}
+
+.icon-button:hover {
+	background: var(--raised);
+	color: var(--text);
+}
+
 .tags {
 	display: flex;
 	flex-wrap: wrap;
@@ -88,26 +155,39 @@ kbd {
 	margin: 0;
 	padding: 0;
 	list-style: none;
-	font-family: var(--mono);
-	font-size: 0.8rem;
 }
 
-.tags a,
-.tags span {
+.pill {
 	display: block;
-	padding: 0.05rem 0.5rem;
-	border: 1px solid var(--border);
+	padding: 0.1rem 0.6rem;
+	border: 1px solid var(--line);
 	border-radius: 999px;
 	color: var(--muted);
+	font-size: 0.78rem;
+	line-height: 1.5;
 	text-decoration: none;
+	white-space: nowrap;
 }
 
-.tags a:hover {
-	border-color: var(--accent);
-	color: var(--accent);
+a.pill:hover {
+	border-color: var(--accent-strong);
+	color: var(--text);
 }
 
-/* Rendered card Markdown. It is injected as HTML, so it cannot use scoped styles. */
+a.pill[aria-current] {
+	border-color: transparent;
+	background: var(--accent);
+	color: var(--on-accent);
+}
+
+/*
+ * Rendered card Markdown. It is injected as HTML, so it cannot use scoped
+ * styles; each of the four sections is styled through its fixed id.
+ */
+.prose {
+	max-width: 42rem;
+}
+
 .prose > :first-child {
 	margin-top: 0;
 }
@@ -116,21 +196,27 @@ kbd {
 	margin-bottom: 0;
 }
 
+.prose a:hover {
+	background: var(--accent);
+	color: var(--on-accent);
+	text-decoration-color: transparent;
+}
+
 .prose :is(ul, ol) {
-	padding-left: 1.3rem;
+	padding-left: 1.25rem;
 }
 
 .prose li {
-	margin: 0.45rem 0;
+	margin: 0.5rem 0;
 }
 
-.prose li > :is(ul, ol) {
-	margin-top: 0.3rem;
+.prose li::marker {
+	color: var(--muted);
 }
 
 .prose h3 {
-	margin: 1.5rem 0 0.5rem;
-	font-size: 1.05rem;
+	margin: 1.75rem 0 0.5rem;
+	font-size: 1.15rem;
 }
 
 .prose table {
@@ -138,23 +224,27 @@ kbd {
 	width: 100%;
 	overflow-x: auto;
 	border-collapse: collapse;
-	font-size: 0.95rem;
+	font-size: 0.975rem;
 }
 
 .prose :is(th, td) {
-	padding: 0.45rem 0.9rem 0.45rem 0;
-	border-bottom: 1px solid var(--border);
+	padding: 0.6rem 1.5rem 0.6rem 0;
+	border-bottom: 1px solid var(--line);
 	text-align: left;
-	vertical-align: top;
+	vertical-align: baseline;
 }
 
 .prose th {
+	padding-top: 0;
 	color: var(--muted);
-	font-size: 0.8rem;
-	font-weight: 600;
-	letter-spacing: 0.04em;
-	text-transform: uppercase;
+	font-family: var(--mono);
+	font-size: 0.75rem;
+	font-weight: 500;
 	white-space: nowrap;
+}
+
+.prose td:first-child {
+	color: var(--muted);
 }
 
 .prose tr:last-child td {
@@ -163,9 +253,9 @@ kbd {
 
 .prose pre {
 	overflow-x: auto;
-	padding: 0.8rem 1rem;
+	padding: 0.9rem 1rem;
 	border-radius: var(--radius);
-	background: var(--key-bg);
+	background: var(--raised);
 	font-family: var(--mono);
 	font-size: 0.9rem;
 }
@@ -173,6 +263,100 @@ kbd {
 .prose blockquote {
 	margin-inline: 0;
 	padding-left: 1rem;
-	border-left: 3px solid var(--border);
+	border-left: 3px solid var(--line);
 	color: var(--muted);
+}
+
+/* The opening paragraph is the card's summary: set it as a lead. */
+#in-60-seconds .prose > p:first-child {
+	font-size: 1.3rem;
+	line-height: 1.45;
+	letter-spacing: -0.01em;
+}
+
+/* Top-level points get a rule between them, so each reads as one thing to remember. */
+#things-people-forget .prose > ul {
+	padding: 0;
+	list-style: none;
+}
+
+#things-people-forget .prose > ul > li {
+	margin: 0;
+	padding: 0.85rem 0;
+	border-bottom: 1px solid var(--line);
+}
+
+#things-people-forget .prose > ul > li:first-child {
+	padding-top: 0;
+}
+
+#things-people-forget .prose > ul > li:last-child {
+	padding-bottom: 0;
+	border-bottom: 0;
+}
+
+/* The order matters here, so the step numbers are prominent. */
+#coming-back .prose > ol {
+	padding: 0;
+	list-style: none;
+	counter-reset: step;
+}
+
+#coming-back .prose > ol > li {
+	position: relative;
+	min-height: 2rem;
+	margin: 0 0 1.1rem;
+	padding-left: 3rem;
+	counter-increment: step;
+}
+
+#coming-back .prose > ol > li::before {
+	content: counter(step);
+	position: absolute;
+	top: -0.1rem;
+	left: 0;
+	display: grid;
+	place-items: center;
+	width: 2rem;
+	height: 2rem;
+	border-radius: 8px;
+	background: var(--raised);
+	font-family: var(--mono);
+	font-size: 0.9rem;
+	font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	::view-transition-group(*),
+	::view-transition-old(*),
+	::view-transition-new(*) {
+		animation: none !important;
+	}
+}
+
+/* A card is worth printing as a cheat sheet: ink on white, content only. */
+@media print {
+	:root,
+	:root[data-theme] {
+		color-scheme: light;
+		--bg: #ffffff;
+	}
+
+	body {
+		font-size: 11pt;
+	}
+
+	.no-print {
+		display: none !important;
+	}
+
+	kbd {
+		box-shadow: none;
+	}
+
+	section,
+	li,
+	tr {
+		break-inside: avoid;
+	}
 }

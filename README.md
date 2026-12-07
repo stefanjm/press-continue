@@ -42,6 +42,7 @@ CI runs all of the checks above on every pull request.
 - `cards/*.md` are the game cards.
 - `src/lib/cards/` defines the card format and parses and validates cards. The site build and `scripts/validate-cards.ts` share this code, so a card that passes the check is a card the site can build.
 - `src/lib/search.ts` builds the search index at build time and queries it in the browser. The index is served as `search-index.json` and fetched the first time someone searches.
+- `src/lib/settings.svelte.ts` holds the visitor's theme and text size, saved in their browser's local storage. `static/theme.js` applies them before the first paint.
 - `src/routes/` holds the two pages: the home page with search, and `games/[slug]/` for a card.
 
 An invalid card fails the build, with the same messages the validator prints.
@@ -56,8 +57,11 @@ If the site is served from a sub-path, such as `https://example.github.io/pressc
 BASE_PATH=/presscontinue npm run build
 ```
 
-Set `repoUrl` in `src/lib/site.ts` to the public repository address to turn on the "Improve this card" and source links.
+`repoUrl` in `src/lib/site.ts` is the address the "Improve this card" and source links point to. A fork should change it.
 
 ## Licence
 
-[GPL-3.0-or-later](LICENSE).
+The project uses two licences:
+
+- **Code** (everything outside `cards/`): [GPL-3.0-or-later](LICENSE).
+- **Game cards** (the text in `cards/`): [CC BY-SA 4.0](cards/LICENSE). You may reuse and adapt the cards if you credit "Press Continue contributors", link to this repository and share your version under the same licence.

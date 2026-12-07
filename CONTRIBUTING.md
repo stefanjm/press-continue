@@ -67,7 +67,7 @@ Every card has exactly these four headings, spelled this way, in this order.
 - **Write keys and buttons as inline code**: `` `Tab` ``, `` `RT` ``. They are shown as keycaps.
 - **Text only.** No images, no HTML and no HTML entities such as `&amp;`; type the character itself. Links to other websites are fine and must be full `https://` addresses.
 - **No story spoilers.** Mention a late-game mechanic only when a returning player needs it, and without saying how the story gets there.
-- **Write it yourself.** Do not copy text from wikis, guides or store pages.
+- **Write it yourself.** Do not copy text from wikis, guides or store pages. By opening a pull request you agree to publish your card text under [CC BY-SA 4.0](cards/LICENSE), the licence all cards share.
 - **Describe the game as it is on the `updated` date.** If a card is out of date after a patch, fixing it and changing the date is a welcome pull request.
 
 ## Checking your card locally

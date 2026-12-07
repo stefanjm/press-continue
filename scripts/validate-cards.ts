@@ -10,6 +10,8 @@ const sources: Record<string, string> = {};
 for (const entry of readdirSync(dir, { withFileTypes: true })) {
 	// Files the OS drops into folders; they are gitignored and never reach the repo.
 	if (entry.name.startsWith('.') || entry.name === 'Thumbs.db') continue;
+	// The licence for the card text sits next to the cards it covers.
+	if (entry.name === 'LICENSE') continue;
 	if (entry.isFile() && entry.name.endsWith('.md')) {
 		sources[entry.name.slice(0, -'.md'.length)] = readFileSync(join(dir, entry.name), 'utf8');
 	} else {
